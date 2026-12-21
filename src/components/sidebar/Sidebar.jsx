@@ -26,6 +26,7 @@ const Icons = {
   security:   <Icon d={<><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></>}/>,
   feedback:   <Icon d={<><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></>}/>,
   signout:    <Icon d={<><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></>}/>,
+  lectura:    <Icon d={<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></>}/>,
   chevron:    <Icon d={<path strokeWidth={2} d="m6 9 6 6 6-6"/>}/>,
   menu:       <Icon d={<><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="15" y2="18"/></>}/>,
   close:      <Icon d={<><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>}/>,
@@ -46,6 +47,7 @@ function getIcon(name = "") {
   if (n.includes("chat") || n.includes("mensaje")) return Icons.chat;
   if (n.includes("estadistica") || n.includes("stat") || n.includes("analytic")) return Icons.stats;
   if (n.includes("pago") || n.includes("billing") || n.includes("factura") || n.includes("metodo")) return Icons.billing;
+  if (n.includes("lectura") || n.includes("reading")) return Icons.lectura;
   return Icons.default;
 }
 
