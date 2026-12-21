@@ -1,0 +1,20 @@
+---
+// src/pages/client/lectura.astro
+// Módulo "Lectura": material psicoeducativo en modo presentación.
+// El item de menú lo activa el admin desde Configuración → Módulos.
+import LayoutClient from '../../layouts/LayoutClient.astro';
+import DashboardWrapper from '../../components/Dashboard/DashboardWrapper.astro';
+import LecturaPage from '../../components/Lectura/LecturaPage';
+import { Show } from '@clerk/astro/components';
+---
+
+<LayoutClient title="Lectura | Psicologic">
+  <Show when="signed-in">
+    <DashboardWrapper
+      title="Lectura"
+      subtitle="Material psicoeducativo para tu práctica — visualización protegida, sin descarga"
+    >
+      <LecturaPage client:load />
+    </DashboardWrapper>
+  </Show>
+</LayoutClient>
