@@ -1,0 +1,37 @@
+---
+import LayoutDashboard from "../../layouts/LayoutDashboard.astro";
+import DashboardWrapper from "../../components/Dashboard/DashboardWrapper.astro";
+import { Show } from "@clerk/astro/components";
+import { db } from "../../lib/turso/client";
+import { SecurityCRM } from "../../components/Admin/SecurityCRM";
+
+// Guard admin
+const { userId } = Astro.locals.auth();
+let isAdmin = false;
+if (userId) {
+  try {
+    const res = await db.execute({
+      sql: "SELECT role FROM usuarios WHERE clerk_user_id = ? LIMIT 1",
+      args: [userId],
+    });
+    isAdmin = String(res.rows[0]?.role ?? "") === "org:admin";
+  } catch (e) {
+    console.error("security.astro: error verificando rol", e);
+  }
+}
+
+if (!isAdmin) {
+  throw new Error("No autorizado");
+}
+---
+
+<LayoutDashboard title="Seguridad y Accesos | Psicologic">
+  <Show when="signed-in">
+    <DashboardWrapper
+      title="Seguridad y Control de Accesos"
+      subtitle="Monitoreo en tiempo real de alertas, accesos denegados y bloqueo rápido"
+    >
+      <SecurityCRM client:load />
+    </DashboardWrapper>
+  </Show>
+</LayoutDashboard>
