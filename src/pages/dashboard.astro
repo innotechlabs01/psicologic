@@ -55,17 +55,27 @@ import { PsychologistCRM } from "../components/Admin/PsychologistCRM";
         <!-- CRM KPIs, Alertas y Seguimiento de Psicólogos -->
         <PsychologistCRM client:load />
 
-        <!-- Tendencia de Actividad -->
-        <div class="bg-white dark:bg-gray-900 rounded-2xl p-5 sm:p-7 border border-gray-100 dark:border-gray-800 shadow-sm">
-          <div class="flex items-center justify-between mb-6">
-            <div>
-              <h2 class="text-lg font-black text-gray-900 dark:text-white tracking-tight">Actividad de la Plataforma</h2>
-              <p class="text-xs font-medium text-gray-500">Evolución de registros y sesiones</p>
+        <!-- Main Analytics Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Central Chart Card -->
+          <div class="lg:col-span-2 bg-white dark:bg-gray-900 rounded-2xl sm:rounded-[2rem] p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-800 shadow-xl shadow-gray-200/40 dark:shadow-none flex flex-col">
+            <div class="flex items-center justify-between mb-10">
+              <div>
+                <h2 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">Análisis Predictivo</h2>
+                <p class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">Actividad Semanal</p>
+              </div>
+              <div class="flex bg-gray-50 dark:bg-gray-800 p-1.5 rounded-2xl">
+                <button class="px-4 py-2 bg-white dark:bg-gray-700 text-indigo-600 dark:text-white text-xs font-black rounded-xl shadow-sm">7D</button>
+                <button class="px-4 py-2 text-gray-400 text-xs font-black">30D</button>
+              </div>
+            </div>
+            
+            <div class="flex-1 min-h-[250px] sm:min-h-[350px] md:min-h-[450px]">
+              <MyLine client:idle />
             </div>
           </div>
           <div class="min-h-[260px] sm:min-h-[320px]">
             <MyLine client:idle />
-          </div>
         </div>
       </main>
     </div>

@@ -1,6 +1,7 @@
 // src/lib/supabase/Header/index.ts
 import { db as client } from '../client';
 import { DEFAULT_GAME_ONLY_MENU, getGlobalDefaultMenu } from './default-menu';
+import type { UserGameHeader } from './interface';
 
 // Initialize Supabase client with service role key
 
