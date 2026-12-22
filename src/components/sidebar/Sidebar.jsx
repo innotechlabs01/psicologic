@@ -326,6 +326,7 @@ export default function Sidebar({ mode = "client" }) {
   const [currentPath, setCurrentPath] = useState(typeof window !== "undefined" ? window.location.pathname : "/");
   const [menuItems, setMenuItems] = useState(null); // null = loading
   const [pendingUsers, setPendingUsers] = useState(0);
+  const [adminGames, setAdminGames] = useState(null); // null = loading
 
   // Sync path with Astro ClientRouter transitions
   useEffect(() => {
@@ -346,7 +347,7 @@ export default function Sidebar({ mode = "client" }) {
     };
   }, []);
 
-  // Load dynamic menu (solo para clientes; admin usa navegación CRM fija)
+  // Load dynamic menu (cliente carga su menú; admin carga sus juegos terapéuticos)
   useEffect(() => {
     if (currentPath.includes("/agenda/meet")) return;
     if (isAdmin) {
@@ -357,6 +358,19 @@ export default function Sidebar({ mode = "client" }) {
           if (data?.users?.pending) setPendingUsers(data.users.pending);
         })
         .catch(() => {});
+      // Cargar juegos terapéuticos del menú del psicólogo (desde /api/settings/games/menu)
+      fetch("/api/settings/games/menu", { credentials: "include" })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          const items = data[0]?.menu?.menu || [];
+          const juegos = items.find(i => i.name === "Juego" || i.name === "juego");
+          if (juegos && Array.isArray(juegos.subItem)) {
+            setAdminGames(juegos.subItem.filter(s => s.status !== false));
+          } else {
+            setAdminGames([]);
+          }
+        })
+        .catch(() => setAdminGames([]));
       return;
     }
     try {
@@ -566,6 +580,25 @@ export default function Sidebar({ mode = "client" }) {
                   active={isActive("/dashboard/settings")}
                   onNavigate={navigate}
                 />
+              </ul>
+
+              {/* Admin: sección de juegos terapéuticos (cargada dinámicamente desde /api/settings/games/menu) */}
+              <SectionLabel>Juegos Terapéuticos</SectionLabel>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 1 }}>
+                {adminGames === null ? (
+                  <Skeleton />
+                ) : (
+                  adminGames.map((juego) => (
+                    <NavItem
+                      key={juego.name || juego.slug}
+                      label={juego.nametext || juego.name}
+                      href={`/client/games/${juego.slug || juego.name}`}
+                      icon={getIcon(juego.name || juego.slug)}
+                      active={isActive(`/client/games/${juego.slug || juego.name}`)}
+                      onNavigate={navigate}
+                    />
+                  ))
+                )}
               </ul>
             </>
           ) : (
