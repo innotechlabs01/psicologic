@@ -36,9 +36,8 @@ export const DEFAULT_PSYCHOLOGIST_MENU: MenuItem[] = [
   { id: 5, name: 'payment', slug: 'payment', nametext: 'Pagos', status: true },
   { id: 6, name: 'message', slug: 'message', nametext: 'Mensajes', status: true },
   { id: 7, name: 'feedback', slug: 'feedback', nametext: 'Feedback', status: true },
-  // Módulo de lectura: oculto por defecto, el admin lo activa desde
-  // Configuración → Módulos (SettingsCRM) para cada psicólogo.
-  { id: 9, name: 'lectura', slug: 'lectura', nametext: 'Lectura', status: false },
+  // Módulo de lectura: visible por defecto para todos los psicólogos.
+  { id: 9, name: 'lectura', slug: 'lectura', nametext: 'Lectura', status: true },
   {
     id: 8,
     name: 'Configuraciones',

@@ -377,23 +377,31 @@ export default function Sidebar({ mode = "client" }) {
       const cached = sessionStorage.getItem("psi_client_menu_v1");
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed?.items) && Date.now() - parsed.ts < 60_000) {
-          setMenuItems(parsed.items);
+        let cachedItems = null;
+        if (Array.isArray(parsed?.items)) {
+          cachedItems = parsed.items;
+        } else if (parsed?.items?.menu && Array.isArray(parsed.items.menu)) {
+          cachedItems = parsed.items.menu;
+        } else if (Array.isArray(parsed?.menu)) {
+          cachedItems = parsed.menu;
+        }
+        if (cachedItems) {
+          setMenuItems(cachedItems);
           return;
         }
       }
     } catch {}
     fetch("/api/settings/games/menu", { credentials: "include" })
-      .then(r => r.json())
+      .then(r => (r.ok ? r.json() : null))
       .then(data => {
-        const items = data[0]?.menu?.menu || [];
+        const items = Array.isArray(data) ? (data[0]?.menu?.menu || []) : (data?.menu?.menu || []);
         setMenuItems(items);
         try {
           sessionStorage.setItem("psi_client_menu_v1", JSON.stringify({ items, ts: Date.now() }));
         } catch {}
       })
-      .catch(() => setTimeout(() => setMenuItems([]), 5000));
-  }, [isAdmin]);
+      .catch(() => setMenuItems([]));
+  }, [isAdmin, currentPath]);
 
   const navigate = useCallback((url) => {
     // Astro ClientRouter intercepts <a> clicks automatically.
@@ -620,7 +628,7 @@ export default function Sidebar({ mode = "client" }) {
                 {menuItems === null ? (
                   <Skeleton />
                 ) : (
-                  menuItems.filter(i => i.status !== false).map(i => {
+                  (Array.isArray(menuItems) ? menuItems.filter(i => i.status !== false) : []).map(i => {
                     const label = i.name === "config_agend" ? "Config. Horario" : (i.nametext || i.name);
                     const hasSubs = Array.isArray(i.subItem) && i.subItem.length > 0;
 

@@ -244,7 +244,7 @@ const clerkHandler = clerkMiddleware(async (auth, context, next) => {
   }
 
   if (newAssignedRole === "org:admin") {
-    if (currentPath.startsWith('/dashboard') || currentPath.startsWith('/admin')) {
+    if (currentPath.startsWith('/dashboard') || currentPath.startsWith('/admin') || currentPath.startsWith('/client/games')) {
       const response = await next();
       if (shouldSetAdminCookie) {
         response.headers.append('Set-Cookie', 'psi_admin_synced=1; Path=/; Max-Age=600; HttpOnly; SameSite=Lax');
